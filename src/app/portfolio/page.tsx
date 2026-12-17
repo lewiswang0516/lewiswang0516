@@ -174,7 +174,7 @@ export default function PortfolioPage() {
             href="#top"
             className="text-body font-bold tracking-tight"
           >
-            Zane Wang
+            Lewis Wang
           </a>
           <nav className="flex gap-6 text-body">
             <a
@@ -648,7 +648,7 @@ export default function PortfolioPage() {
       </section>
 
       <footer className="flex flex-wrap justify-between gap-2 border-t-thin border-sand-7 py-6 text-caption text-sand-11">
-        <span>&copy; 2026 Zane Wang</span>
+        <span>&copy; 2026 Lewis Wang</span>
         <a
           href="#top"
           className="underline-offset-4 hover:underline"

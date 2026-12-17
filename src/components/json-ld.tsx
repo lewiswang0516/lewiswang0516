@@ -5,7 +5,7 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Zian Wang",
-    alternateName: "Zane Wang",
+    alternateName: "Lewis Wang",
     url: "https://lewiswang.com.au",
     email: `mailto:${profile.email}`,
     jobTitle: profile.role,

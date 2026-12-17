@@ -40,7 +40,7 @@ export function FloatingNav() {
               href="#top"
               className="text-body font-bold tracking-tight text-sand-12"
             >
-              Zane Wang
+              Lewis Wang
             </a>
             <div className="flex items-center gap-5 text-body">
               {links.map((link) => (

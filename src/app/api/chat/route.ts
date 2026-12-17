@@ -25,13 +25,12 @@ function getWorkerEnv(): Partial<WorkerRuntimeEnv> | null {
 
 function resolveRuntime(): ChatDeps {
   const env = getWorkerEnv();
-  if (env?.AI && env?.VECTORIZE) {
+  if (env?.KB) {
     if (!env.DEEPSEEK_API_KEY) {
       throw new Error("DEEPSEEK_API_KEY is not set in the worker environment");
     }
     return getWorkerRuntime({
-      AI: env.AI,
-      VECTORIZE: env.VECTORIZE,
+      KB: env.KB,
       DEEPSEEK_API_KEY: env.DEEPSEEK_API_KEY,
       DEEPSEEK_BASE_URL: env.DEEPSEEK_BASE_URL,
       DEEPSEEK_MODEL: env.DEEPSEEK_MODEL,

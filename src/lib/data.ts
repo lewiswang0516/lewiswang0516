@@ -32,7 +32,7 @@ export interface Degree {
 }
 
 export const profile = {
-  name: "Zane Wang",
+  name: "Lewis Wang",
   role: "Senior Software & AI Engineer",
   location: "Melbourne, Australia",
   email: "zianwang9911@gmail.com",
@@ -41,7 +41,7 @@ export const profile = {
   github: "https://github.com/lewiswang0516",
   linkedin: "https://www.linkedin.com/in/zian-wang-39081b225/",
   instagram: "https://www.instagram.com/zianwangw",
-  resume: "/Zane-Wang-Resume.pdf",
+  resume: "/Lewis-Wang-Resume.pdf",
   availability: "Open to opportunities",
   intro:
     "Five plus years designing, building and running scalable web systems in production: React and Next.js up front, Node.js and Python behind, PostgreSQL underneath, deployed on AWS and GCP. I own services end to end and use AI tooling to ship faster without lowering the bar.",

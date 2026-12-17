@@ -4,6 +4,10 @@
 @import "@radix-ui/colors/sand-dark.css";
 @import "@radix-ui/colors/indigo-dark.css";
 @import "@radix-ui/colors/red-dark.css";
+/* The terminal home page also uses orange as its accent, green for success and amber for commit hashes. */
+@import "@radix-ui/colors/orange-dark.css";
+@import "@radix-ui/colors/green-dark.css";
+@import "@radix-ui/colors/amber-dark.css";
 
 :root {
   --indigo-contrast: #ffffff;
@@ -56,6 +60,45 @@
   --color-red-12: var(--red-12);
   --color-red-contrast: var(--red-contrast);
 
+  --color-orange-1: var(--orange-1);
+  --color-orange-2: var(--orange-2);
+  --color-orange-3: var(--orange-3);
+  --color-orange-4: var(--orange-4);
+  --color-orange-5: var(--orange-5);
+  --color-orange-6: var(--orange-6);
+  --color-orange-7: var(--orange-7);
+  --color-orange-8: var(--orange-8);
+  --color-orange-9: var(--orange-9);
+  --color-orange-10: var(--orange-10);
+  --color-orange-11: var(--orange-11);
+  --color-orange-12: var(--orange-12);
+  --color-green-1: var(--green-1);
+  --color-green-2: var(--green-2);
+  --color-green-3: var(--green-3);
+  --color-green-4: var(--green-4);
+  --color-green-5: var(--green-5);
+  --color-green-6: var(--green-6);
+  --color-green-7: var(--green-7);
+  --color-green-8: var(--green-8);
+  --color-green-9: var(--green-9);
+  --color-green-10: var(--green-10);
+  --color-green-11: var(--green-11);
+  --color-green-12: var(--green-12);
+  --color-amber-1: var(--amber-1);
+  --color-amber-2: var(--amber-2);
+  --color-amber-3: var(--amber-3);
+  --color-amber-4: var(--amber-4);
+  --color-amber-5: var(--amber-5);
+  --color-amber-6: var(--amber-6);
+  --color-amber-7: var(--amber-7);
+  --color-amber-8: var(--amber-8);
+  --color-amber-9: var(--amber-9);
+  --color-amber-10: var(--amber-10);
+  --color-amber-11: var(--amber-11);
+  --color-amber-12: var(--amber-12);
+
+  --text-term: 14px;
+  --text-term--line-height: 1.6;
   --text-caption: 12px;
   --text-caption--line-height: 1.5;
   --text-body: 15px;
@@ -70,6 +113,7 @@
   --default-transition-timing-function: ease-out;
 
   --font-grotesk: var(--font-schibsted);
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @utility border-thin {
@@ -137,3 +181,27 @@ body {
   margin: 0 0 0.75rem;
 }
 .answer pre code { background: transparent; padding: 0; }
+
+/* Terminal home page */
+.shimmer {
+  color: var(--orange-11);
+  background: linear-gradient(90deg, var(--orange-11) 0%, var(--orange-11) 40%, var(--orange-12) 50%, var(--orange-11) 60%, var(--orange-11) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+.blink { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink {
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .blink { animation: none; }
+}
+/* The prompt box border already shows focus, so the input itself needs no outline. */
+.term-input:focus-visible { outline: none; }
