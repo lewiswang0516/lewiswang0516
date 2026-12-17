@@ -24,13 +24,11 @@
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
 	},
-	"ai": {
-		"binding": "AI"
-	},
-	"vectorize": [
+	// Retrieval for the chat. The instance must exist before deploy; see docs/DEPLOY.md.
+	"ai_search": [
 		{
-			"binding": "VECTORIZE",
-			"index_name": "zane-kb"
+			"binding": "KB",
+			"instance_name": "lewis-kb"
 		}
 	]
 }

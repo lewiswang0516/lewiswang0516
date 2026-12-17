@@ -56,7 +56,7 @@
 <br />
 
 This special repository also hosts the source of my portfolio at [lewiswang.com.au](https://lewiswang.com.au).
-It is a Next.js app deployed on Cloudflare via OpenNext, and it ships an agentic RAG chat (bge-m3 embeddings, answerability gate, citation-guarded answers) so you can ask it anything about me.
+It is a Next.js app deployed on Cloudflare via OpenNext, and it ships an agentic RAG chat (Cloudflare AI Search retrieval, DeepSeek generation, answerability gate, citation-guarded answers) so you can ask it anything about me.
 
 ```bash
 pnpm install
