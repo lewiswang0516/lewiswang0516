@@ -8,14 +8,14 @@ const KB_DIR = path.join(process.cwd(), "src/content/kb");
 const OUT = path.join(process.cwd(), "src/lib/rag/kb-index.json");
 
 const SOURCE_LABELS: Record<string, string> = {
-  intro: "About Zane",
+  intro: "About Lewis",
   "career-switch": "Career switch",
   "project-piggy-way": "Project - Piggy Way",
   "project-study-pilot": "Project - Study Pilot",
   "project-uq-ask-anything": "Project - UQ Ask Anything",
   experience: "Work experience",
-  "tech-opinions": "How Zane thinks about technology",
-  "ai-practice": "How Zane works with AI",
+  "tech-opinions": "How Lewis thinks about technology",
+  "ai-practice": "How Lewis works with AI",
   faq: "FAQ",
 };
 

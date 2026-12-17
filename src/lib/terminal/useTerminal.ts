@@ -42,7 +42,7 @@ const COMMAND_VERBS = ["Reading", "Fetching", "Unpacking", "Gathering"];
 const TOOL_RESULTS: Partial<Record<CommandName, string>> = {
   "year-of-experience": "Read 1 file",
   projects: "Read 4 projects",
-  resume: "Saved Zane-Wang-Resume.pdf",
+  resume: "Saved Lewis-Wang-Resume.pdf",
   contact: "Read 5 fields",
   work: "6 commits on branch career",
   stack: "Found 7 groups",
@@ -73,7 +73,7 @@ const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 function downloadResume() {
   const a = document.createElement("a");
   a.href = profile.resume;
-  a.download = "Zane-Wang-Resume.pdf";
+  a.download = "Lewis-Wang-Resume.pdf";
   document.body.appendChild(a);
   a.click();
   a.remove();

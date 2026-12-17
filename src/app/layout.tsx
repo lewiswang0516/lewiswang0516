@@ -20,8 +20,8 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL("https://lewiswang.com.au"),
   title: {
-    default: "Zane Wang | Senior Software & AI Engineer",
-    template: "%s | Zane Wang",
+    default: "Lewis Wang | Senior Software & AI Engineer",
+    template: "%s | Lewis Wang",
   },
   description,
   authors: [{ name: "Zian Wang", url: "https://lewiswang.com.au" }],
@@ -32,22 +32,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://lewiswang.com.au",
-    title: "Zane Wang | Senior Software & AI Engineer",
+    title: "Lewis Wang | Senior Software & AI Engineer",
     description,
-    siteName: "Zane Wang",
+    siteName: "Lewis Wang",
     locale: "en_AU",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Zane Wang, Senior Software & AI Engineer in Melbourne",
+        alt: "Lewis Wang, Senior Software & AI Engineer in Melbourne",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zane Wang | Senior Software & AI Engineer",
+    title: "Lewis Wang | Senior Software & AI Engineer",
     description,
     images: ["/og-image.png"],
   },

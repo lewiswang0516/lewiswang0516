@@ -113,13 +113,12 @@ export const PromptInput = forwardRef<PromptInputHandle, Props>(function PromptI
           maxLength={500}
           autoFocus
           spellCheck={false}
-          aria-label="Ask about Zane or type / for commands"
+          aria-label="Ask about Lewis or type / for commands"
           role="combobox"
           aria-expanded={menuOpen}
           aria-controls="command-menu"
           aria-activedescendant={menuOpen ? `cmd-${active.name}` : undefined}
-          placeholder={busy ? "" : 'Try "what was your hardest project?" or /projects'}
-          className="min-w-0 flex-1 resize-none bg-transparent text-sand-12 caret-orange-11 outline-none term-input placeholder:text-sand-9"
+          className="min-w-0 flex-1 resize-none bg-transparent text-sand-12 caret-orange-11 outline-none term-input "
         />
       </div>
 
@@ -143,20 +142,7 @@ export const PromptInput = forwardRef<PromptInputHandle, Props>(function PromptI
             </li>
           ))}
         </ul>
-      ) : (
-        <div className="mt-1 flex justify-between gap-4 px-3 text-sand-10">
-          <span>
-            <span className="text-sand-11">/</span> for commands · <span className="text-sand-11">↑</span> history
-            {busy ? (
-              <>
-                {" "}
-                · <span className="text-sand-11">esc</span> to interrupt
-              </>
-            ) : null}
-          </span>
-          <span className="hidden sm:inline">grounded on Zane&apos;s knowledge base</span>
-        </div>
-      )}
+      ) : null}
 
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {COMMANDS.filter((c) => c.chip).map((c) => (

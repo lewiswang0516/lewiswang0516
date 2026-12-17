@@ -41,7 +41,7 @@ export const COMMANDS: Command[] = [
     name: "resume",
     aliases: ["cv", "download"],
     description: "Download my resume as a PDF",
-    tool: { name: "Download", arg: "Zane-Wang-Resume.pdf" },
+    tool: { name: "Download", arg: "Lewis-Wang-Resume.pdf" },
     chip: true,
   },
   {
@@ -81,7 +81,7 @@ export const COMMANDS: Command[] = [
     name: "hire",
     aliases: ["sudo-hire"],
     description: "The short version for recruiters",
-    tool: { name: "Bash", arg: "sudo hire zane" },
+    tool: { name: "Bash", arg: "sudo hire lewis" },
   },
   {
     name: "portfolio",

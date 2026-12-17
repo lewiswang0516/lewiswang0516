@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:414868,100:7aa2f7&height=200&section=header&text=Zian%20(Zane)%20Wang&fontSize=48&fontColor=c0caf5&animation=fadeIn&desc=Full%20Stack%20Developer%20%C2%B7%20Melbourne%2C%20Australia&descSize=18&descAlignY=62" width="100%" alt="banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:414868,100:7aa2f7&height=200&section=header&text=Zian%20(Lewis)%20Wang&fontSize=48&fontColor=c0caf5&animation=fadeIn&desc=Full%20Stack%20Developer%20%C2%B7%20Melbourne%2C%20Australia&descSize=18&descAlignY=62" width="100%" alt="banner" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&center=true&vCenter=true&width=560&color=7AA2F7&lines=React+%2F+Next.js+up+front;Node.js+%2F+Python+behind;PostgreSQL+underneath;Deployed+on+AWS+and+GCP;As+far+as+I+know%2C+I+know+nothing." alt="typing" />
 
@@ -9,7 +9,7 @@
 <a href="https://lewiswang.com.au"><img src="https://img.shields.io/badge/Portfolio-lewiswang.com.au-1a1b27?style=for-the-badge&logo=googlechrome&logoColor=7aa2f7" alt="portfolio" /></a>
 <a href="https://www.linkedin.com/in/zian-wang-39081b225/"><img src="https://img.shields.io/badge/LinkedIn-Zian%20Wang-1a1b27?style=for-the-badge&logo=linkedin&logoColor=7aa2f7" alt="linkedin" /></a>
 <a href="mailto:zianwang9911@gmail.com"><img src="https://img.shields.io/badge/Gmail-zianwang9911-1a1b27?style=for-the-badge&logo=gmail&logoColor=7aa2f7" alt="gmail" /></a>
-<a href="https://github.com/lewiswang0516/lewiswang0516/blob/main/public/Zane-Wang-Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-1a1b27?style=for-the-badge&logo=adobeacrobatreader&logoColor=7aa2f7" alt="resume" /></a>
+<a href="https://github.com/lewiswang0516/lewiswang0516/blob/main/public/Lewis-Wang-Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-1a1b27?style=for-the-badge&logo=adobeacrobatreader&logoColor=7aa2f7" alt="resume" /></a>
 
 <img src="https://komarev.com/ghpvc/?username=lewiswang0516&label=Profile%20views&color=7aa2f7&style=for-the-badge" alt="profile views" />
 

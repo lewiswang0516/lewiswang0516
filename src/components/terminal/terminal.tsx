@@ -3,61 +3,24 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useTerminal } from "@/lib/terminal/useTerminal";
-import { profile, roles } from "@/lib/data";
-import { STARTER_QUESTIONS } from "@/lib/rag/prompt";
+import { profile } from "@/lib/data";
 import { TerminalEntry } from "./entry";
 import { PromptInput, type PromptInputHandle } from "./prompt-input";
 import { Spinner } from "./spinner";
 
-function Welcome({ onAsk }: { onAsk: (q: string) => void }) {
-  const current = roles[0];
+function Welcome() {
   return (
-    <section className="rounded-md border border-orange-8 px-4 py-3">
-      <p>
-        <span className="text-orange-11">◆</span> <span className="font-semibold">zane.sh</span>{" "}
-        <span className="text-sand-11">v5.0 · the interactive résumé</span>
-      </p>
-      <div className="mt-3 grid gap-4 sm:grid-cols-[1fr_1px_1fr]">
-        <div>
-          <p className="font-semibold text-sand-12">Welcome! I&apos;m {profile.name}.</p>
-          <p className="text-sand-11">{profile.role}</p>
-          <p className="text-sand-11">{profile.location}</p>
-          <pre aria-hidden className="mt-3 hidden leading-tight text-orange-11 sm:block">
-            {` ▗▄▄▄▖ ▗▖ ▗▖
-   ▗▞▘ ▐▌ ▐▌
- ▗▞▘   ▐▌ ▐▌
- ▐▙▄▄▖ ▐▙█▟▌`}
-          </pre>
-        </div>
-        <div className="hidden bg-orange-7 sm:block" />
-        <div className="space-y-3">
-          <div>
-            <p className="text-orange-11">Tips for getting started</p>
-            <p className="text-sand-11">
-              Type <span className="text-sand-12">/</span> to see commands, or ask in plain words:
-            </p>
-            <ul className="text-sand-11">
-              {STARTER_QUESTIONS.slice(0, 3).map((q) => (
-                <li key={q} className="flex gap-2">
-                  <span aria-hidden>·</span>
-                  <button
-                    type="button"
-                    onClick={() => onAsk(q)}
-                    className="text-left text-sand-12 underline-offset-4 hover:text-orange-11 hover:underline"
-                  >
-                    {q}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-orange-11">Recent activity</p>
-            <p className="text-sand-11">
-              Joined <span className="text-sand-12">{current.company}</span> as {current.role} ({current.period})
-            </p>
-          </div>
-        </div>
+    <section className="flex items-center gap-6 rounded-md border border-orange-8 px-5 py-4">
+      <pre aria-hidden className="leading-tight text-orange-11">
+        {`▗▖    ▗▖ ▗▖
+▐▌    ▐▌ ▐▌
+▐▌    ▐▌ ▐▌
+▐▙▄▄▖ ▐▙█▟▌`}
+      </pre>
+      <div>
+        <h1 className="font-semibold text-sand-12">{profile.name}</h1>
+        <p className="text-sand-11">{profile.role}</p>
+        <p className="text-sand-11">{profile.location}</p>
       </div>
     </section>
   );
@@ -106,7 +69,7 @@ export function Terminal() {
         </p>
       </noscript>
 
-      <Welcome onAsk={submit} />
+      <Welcome />
 
       <main className="flex-1 py-4" aria-live="polite">
         {entries.map((entry) => (
@@ -128,17 +91,6 @@ export function Terminal() {
           onInterrupt={interrupt}
           onClear={() => submit("/clear")}
         />
-        <div className="mt-3 flex flex-wrap justify-between gap-x-4 text-sand-10">
-          <span>
-            <span className="text-green-11">●</span> {profile.availability.toLowerCase()}
-          </span>
-          <span>
-            ~/zane-wang <span className="text-sand-11">(main)</span> ·{" "}
-            <a href="/portfolio" className="underline-offset-4 hover:text-sand-12 hover:underline">
-              classic view
-            </a>
-          </span>
-        </div>
       </div>
     </div>
   );

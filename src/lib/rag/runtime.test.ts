@@ -44,7 +44,7 @@ describe("runChat", () => {
     const d = deps([0, 1], ["nope"]);
     const events = await collect(runChat({ question: "what is the weather?", history: [] }, d));
     const text = events.filter((e) => e.type === "token").map((e) => (e as { text: string }).text).join("");
-    expect(text).toContain("only answer questions about Zane");
+    expect(text).toContain("only answer questions about Lewis");
   });
 
   it("emits citations then streamed tokens for a covered question", async () => {
