@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -62,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${schibsted.variable} antialiased`}>
+    <html lang="en" className={`dark ${schibsted.variable} ${jetbrainsMono.variable} antialiased`}>
       <body className="bg-sand-1 font-grotesk text-sand-12">
         <Providers>{children}</Providers>
         <JsonLd />
