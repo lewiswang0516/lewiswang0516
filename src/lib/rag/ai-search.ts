@@ -20,6 +20,7 @@ export interface AiSearchRequest {
       max_num_results: number;
       match_threshold: number;
     };
+    cache: { enabled: boolean };
   };
 }
 
@@ -32,15 +33,22 @@ export interface KbSearcher {
   search(query: string, maxResults: number): Promise<RetrievedChunk[]>;
 }
 
+export const QUERY_INSTRUCTION =
+  "Given a question about a person, retrieve passages from their portfolio that answer it";
+
 /**
  * Vector-only retrieval keeps scores on a 0..1 similarity scale, so the answerability gate in
  * retrieve.ts decides what counts as relevant rather than AI Search's own threshold.
+ * The Qwen3 embedding model expects an instruction in front of each query, so the question is
+ * prefixed with one. The similarity cache is off because it matches on word overlap and can
+ * return another question's chunks.
  */
 function buildRequest(query: string, maxResults: number): AiSearchRequest {
   return {
-    query,
+    query: `Instruct: ${QUERY_INSTRUCTION}\nQuery: ${query}`,
     ai_search_options: {
       retrieval: { retrieval_type: "vector", max_num_results: maxResults, match_threshold: 0 },
+      cache: { enabled: false },
     },
   };
 }

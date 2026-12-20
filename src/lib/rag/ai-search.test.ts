@@ -19,12 +19,16 @@ describe("sourceForKey", () => {
 });
 
 describe("createBindingSearcher", () => {
-  it("sends a vector search with no AI Search threshold and sorts by score", async () => {
+  it("sends a vector search with the instruction prefix, no threshold and the cache disabled, and sorts by score", async () => {
     const binding = { search: vi.fn(async () => ({ chunks: raw })) };
     const out = await createBindingSearcher(binding).search("who are you", 4);
     expect(binding.search).toHaveBeenCalledWith({
-      query: "who are you",
-      ai_search_options: { retrieval: { retrieval_type: "vector", max_num_results: 4, match_threshold: 0 } },
+      query:
+        "Instruct: Given a question about a person, retrieve passages from their portfolio that answer it\nQuery: who are you",
+      ai_search_options: {
+        retrieval: { retrieval_type: "vector", max_num_results: 4, match_threshold: 0 },
+        cache: { enabled: false },
+      },
     });
     expect(out.map((c) => [c.id, c.source])).toEqual([
       ["c1", "About Lewis"],
@@ -42,6 +46,14 @@ describe("createRestSearcher", () => {
       "https://api.cloudflare.com/client/v4/accounts/acc/ai-search/namespaces/default/instances/lewis-kb/search",
     );
     expect(init.headers).toMatchObject({ Authorization: "Bearer tok" });
+    expect(JSON.parse(init.body as string)).toEqual({
+      query:
+        "Instruct: Given a question about a person, retrieve passages from their portfolio that answer it\nQuery: q",
+      ai_search_options: {
+        retrieval: { retrieval_type: "vector", max_num_results: 2, match_threshold: 0 },
+        cache: { enabled: false },
+      },
+    });
     expect(out[0].id).toBe("c1");
   });
 
