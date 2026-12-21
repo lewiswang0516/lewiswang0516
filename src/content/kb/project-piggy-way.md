@@ -4,6 +4,4 @@ Piggy Way is a production e-commerce platform for guinea pig and rabbit supplies
 
 The BFF keeps credentials server side, with silent token refresh and guest cart sessions that survive refreshes through session tokens. Stripe powers checkout, NextAuth handles Google and email sign-in, and Cloudflare Turnstile guards forms. The component library is documented in Storybook and tested with Vitest browser mode.
 
-[[ASK ZANE: the hardest problem in Piggy Way and how you solved it; anything you would do differently]].
-
 It is a private production codebase, so there is no public repository.

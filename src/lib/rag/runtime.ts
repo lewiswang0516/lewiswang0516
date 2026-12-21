@@ -1,7 +1,9 @@
-import kbIndex from "./kb-index.json";
-import { createBindingEmbedder, createRestEmbedder, type Embedder } from "./embed";
-import { InMemoryStore, type VectorStore } from "./store";
-import { VectorizeStore, type VectorizeBinding } from "./vectorize-store";
+import {
+  createBindingSearcher,
+  createRestSearcher,
+  type AiSearchBinding,
+  type KbSearcher,
+} from "./ai-search";
 import { retrieve } from "./retrieve";
 import {
   buildMessages,
@@ -10,7 +12,6 @@ import {
   type ChatTurn,
 } from "./prompt";
 import { streamDeepSeek, type DeepSeekConfig } from "./deepseek";
-import type { EmbeddedChunk } from "./types";
 
 export type ChatEvent =
   | { type: "citations"; sources: string[] }
@@ -19,8 +20,7 @@ export type ChatEvent =
   | { type: "error"; message: string };
 
 export interface ChatDeps {
-  embedder: Embedder;
-  store: VectorStore;
+  searcher: KbSearcher;
   deepseek: DeepSeekConfig;
 }
 
@@ -37,7 +37,7 @@ export async function* runChat(
       return;
     }
 
-    const { answerable, chunks } = await retrieve(input.question, deps.embedder, deps.store);
+    const { answerable, chunks } = await retrieve(input.question, deps.searcher);
     if (!answerable) {
       yield { type: "token", text: REFUSAL_TEXT };
       yield { type: "done" };
@@ -53,20 +53,20 @@ export async function* runChat(
     }
     yield { type: "done" };
   } catch (err) {
-    yield { type: "error", message: err instanceof Error ? err.message : "chat failed" };
+    console.error("Chat failed", err);
+    yield { type: "error", message: "Chat unavailable" };
   }
 }
 
 export function getLocalRuntime(): ChatDeps {
   const accountId = process.env.CF_ACCOUNT_ID;
-  const apiToken = process.env.CF_WORKERS_AI_TOKEN;
+  const apiToken = process.env.CF_AI_SEARCH_TOKEN;
   const deepseekKey = process.env.DEEPSEEK_API_KEY;
-  if (!accountId || !apiToken) throw new Error("CF_ACCOUNT_ID and CF_WORKERS_AI_TOKEN are required");
+  if (!accountId || !apiToken) throw new Error("CF_ACCOUNT_ID and CF_AI_SEARCH_TOKEN are required");
   if (!deepseekKey) throw new Error("DEEPSEEK_API_KEY is required");
 
   return {
-    embedder: createRestEmbedder({ accountId, apiToken }),
-    store: new InMemoryStore(kbIndex.chunks as EmbeddedChunk[]),
+    searcher: createRestSearcher({ accountId, apiToken, instance: process.env.AI_SEARCH_INSTANCE }),
     deepseek: {
       apiKey: deepseekKey,
       baseUrl: process.env.DEEPSEEK_BASE_URL,
@@ -76,8 +76,7 @@ export function getLocalRuntime(): ChatDeps {
 }
 
 export interface WorkerRuntimeEnv {
-  AI: { run: (model: string, input: unknown) => Promise<unknown> };
-  VECTORIZE: VectorizeBinding;
+  KB: AiSearchBinding;
   DEEPSEEK_API_KEY: string;
   DEEPSEEK_BASE_URL?: string;
   DEEPSEEK_MODEL?: string;
@@ -87,8 +86,7 @@ export function getWorkerRuntime(env: WorkerRuntimeEnv): ChatDeps {
   if (!env.DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY is required");
 
   return {
-    embedder: createBindingEmbedder(env.AI),
-    store: new VectorizeStore(env.VECTORIZE),
+    searcher: createBindingSearcher(env.KB),
     deepseek: {
       apiKey: env.DEEPSEEK_API_KEY,
       baseUrl: env.DEEPSEEK_BASE_URL,

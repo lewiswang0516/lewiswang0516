@@ -1,4 +1,13 @@
-# Work experience
+# Lewis Wang - Work experience
+
+## Current role - What does Lewis Wang do at Plus Also Studios?
+
+Since July 2026, I have worked at Plus Also Studios in Melbourne as a Senior Software & AI Engineer.
+I design, prototype and ship LLM and generative AI workflows for content creation and automation.
+
+I work with the Head of Product Engineering and the engineering team to evaluate AI tools against creative briefs and take viable solutions into production.
+
+## Previous roles
 
 At Broadsheet Media in Melbourne (Feb 2025 to Jun 2026) I owned broadsheet.com.au end to end.
 On the frontend (Next.js, TypeScript, TailwindCSS, Radix UI) I designed and built the user account area, the saved-articles page, and every screen in the subscription paywall flow at broadsheet.com.au/subscribe, with Redis caching for performance.

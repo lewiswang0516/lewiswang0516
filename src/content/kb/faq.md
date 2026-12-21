@@ -7,5 +7,3 @@ Which clouds do I know? AWS and GCP in depth, with some Azure. I am comfortable 
 Which languages do I use? TypeScript and JavaScript daily, Python often, and Golang when it fits.
 
 Can I work across the stack? Yes. I have shipped front end, back end, data modelling, messaging, and infrastructure in production roles.
-
-[[ASK ZANE: three more questions you actually get asked, with your real answers]].
