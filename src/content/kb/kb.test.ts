@@ -14,6 +14,7 @@ describe("kb content", () => {
   it("every file starts with a heading and has body text", () => {
     for (const f of files) {
       const raw = readFileSync(path.join(dir, f), "utf8").trim();
+      expect(raw).not.toMatch(/\[\[ASK|\bZane\b/i);
       expect(raw.startsWith("# ")).toBe(true);
       expect(raw.length).toBeGreaterThan(200);
     }
