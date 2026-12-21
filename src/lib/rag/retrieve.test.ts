@@ -11,6 +11,7 @@ describe("retrieve", () => {
     const out = await retrieve("q", searcher([chunk("a", 0.8), chunk("b", 0.2)]), { threshold: 0.4 });
     expect(out.answerable).toBe(true);
     expect(out.chunks[0].id).toBe("a");
+    expect(out.chunks).toHaveLength(1);
   });
 
   it("returns answerable=false when nothing clears the threshold", async () => {

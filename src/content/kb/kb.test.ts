@@ -20,3 +20,8 @@ describe("kb content", () => {
     }
   });
 });
+
+it("includes the current employer in the knowledge base", async () => {
+  const { roles } = await import("@/lib/data");
+  expect(readFileSync(path.join(dir, "experience.md"), "utf8")).toContain(roles[0].company);
+});
