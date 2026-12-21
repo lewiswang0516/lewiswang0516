@@ -53,7 +53,8 @@ export async function* runChat(
     }
     yield { type: "done" };
   } catch (err) {
-    yield { type: "error", message: err instanceof Error ? err.message : "chat failed" };
+    console.error("Chat failed", err);
+    yield { type: "error", message: "Chat unavailable" };
   }
 }
 

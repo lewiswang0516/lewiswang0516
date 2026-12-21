@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { runChat, getWorkerRuntime } from "./runtime";
+import { runChat, getWorkerRuntime, type ChatEvent } from "./runtime";
 import type { RetrievedChunk } from "./types";
 
 const hit = (score: number): RetrievedChunk[] => [
@@ -23,8 +23,8 @@ const deps = (chunks: RetrievedChunk[], stream: string[]) => ({
   },
 });
 
-async function collect(gen: AsyncGenerator<{ type: string }>) {
-  const out: { type: string }[] = [];
+async function collect(gen: AsyncGenerator<ChatEvent>) {
+  const out: ChatEvent[] = [];
   for await (const e of gen) out.push(e);
   return out;
 }
@@ -33,7 +33,7 @@ describe("runChat", () => {
   it("short-circuits contact questions without calling DeepSeek", async () => {
     const d = deps(hit(0.9), ["should not appear"]);
     const events = await collect(runChat({ question: "what is your email?", history: [] }, d));
-    const text = events.filter((e) => e.type === "token").map((e) => (e as { text: string }).text).join("");
+    const text = events.filter((e) => e.type === "token").map((e) => e.text).join("");
     expect(text.toLowerCase()).toContain("email");
     expect(d.deepseek.fetchImpl).not.toHaveBeenCalled();
   });
@@ -41,7 +41,7 @@ describe("runChat", () => {
   it("refuses off-topic questions via the answerability gate", async () => {
     const d = deps(hit(0.1), ["nope"]);
     const events = await collect(runChat({ question: "what is the weather?", history: [] }, d));
-    const text = events.filter((e) => e.type === "token").map((e) => (e as { text: string }).text).join("");
+    const text = events.filter((e) => e.type === "token").map((e) => e.text).join("");
     expect(text).toContain("only answer questions about Lewis");
   });
 
@@ -49,7 +49,7 @@ describe("runChat", () => {
     const d = deps(hit(0.9), ["Piggy ", "Way"]);
     const events = await collect(runChat({ question: "tell me about Piggy Way", history: [] }, d));
     expect(events[0]).toEqual({ type: "citations", sources: ["Project - Piggy Way"] });
-    const text = events.filter((e) => e.type === "token").map((e) => (e as { text: string }).text).join("");
+    const text = events.filter((e) => e.type === "token").map((e) => e.text).join("");
     expect(text).toBe("Piggy Way");
     expect(events[events.length - 1]).toEqual({ type: "done" });
   });

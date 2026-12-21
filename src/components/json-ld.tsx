@@ -4,8 +4,8 @@ export function JsonLd() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Zian Wang",
-    alternateName: "Lewis Wang",
+    name: profile.name,
+    alternateName: "Zian Wang",
     url: "https://lewiswang.com.au",
     email: `mailto:${profile.email}`,
     jobTitle: profile.role,

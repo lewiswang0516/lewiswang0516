@@ -35,6 +35,7 @@ export async function* streamDeepSeek(
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let answered = false;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -45,16 +46,23 @@ export async function* streamDeepSeek(
       const line = event.trim();
       if (!line.startsWith("data:")) continue;
       const payload = line.slice(5).trim();
-      if (payload === "[DONE]") return;
+      if (payload === "[DONE]") {
+        if (!answered) throw new Error("Empty model response");
+        return;
+      }
       try {
         const json = JSON.parse(payload) as {
           choices?: { delta?: { content?: string } }[];
         };
         const delta = json.choices?.[0]?.delta?.content;
-        if (delta) yield delta;
+        if (delta) {
+          if (delta.trim()) answered = true;
+          yield delta;
+        }
       } catch {
-        continue;
+        throw new Error("Invalid model response");
       }
     }
   }
+  throw new Error("Incomplete model response");
 }

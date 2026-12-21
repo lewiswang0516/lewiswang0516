@@ -210,6 +210,7 @@ export function useTerminal(options: { onNavigate: (href: string) => void }) {
         } else {
           closeTool(`Model unavailable: ${(err as Error).message}`, "error");
           if (answer) {
+            push({ id: nextId(), kind: "notice", tone: "error", text: "Response incomplete. Please try again." });
             patch(answerId, { streaming: false });
           } else {
             push({ id: answerId, kind: "assistant", text: OFFLINE_ANSWER, streaming: false });

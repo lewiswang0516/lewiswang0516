@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     template: "%s | Lewis Wang",
   },
   description,
-  authors: [{ name: "Zian Wang", url: "https://lewiswang.com.au" }],
-  creator: "Zian Wang",
+  authors: [{ name: "Lewis Wang", url: "https://lewiswang.com.au" }],
+  creator: "Lewis Wang",
   alternates: {
     canonical: "/",
   },

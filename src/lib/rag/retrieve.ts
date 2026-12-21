@@ -13,7 +13,7 @@ export async function retrieve(
 ): Promise<RetrieveResult> {
   const topK = opts.topK ?? 4;
   const threshold = opts.threshold ?? 0.4;
-  const chunks = (await searcher.search(query, topK)).slice(0, topK);
-  const answerable = chunks.length > 0 && chunks[0].score >= threshold;
+  const chunks = (await searcher.search(query, topK)).filter((chunk) => chunk.score >= threshold).slice(0, topK);
+  const answerable = chunks.length > 0;
   return { answerable, chunks };
 }

@@ -38,6 +38,10 @@ export async function streamChat(
     buffer += decoder.decode(value, { stream: true });
     const { events, rest } = parseSseBuffer(buffer);
     buffer = rest;
-    events.forEach(onEvent);
+    for (const event of events) {
+      onEvent(event);
+      if (event.type === "done") return;
+    }
   }
+  throw new Error("Incomplete chat response");
 }

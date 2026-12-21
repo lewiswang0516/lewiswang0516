@@ -53,11 +53,18 @@ export async function POST(req: NextRequest) {
     return new Response("Bad request", { status: 400 });
   }
 
-  const question = (body.question ?? "").trim();
+  if (typeof body?.question !== "string") return new Response("Invalid question", { status: 400 });
+  const question = body.question.trim();
   if (!question || question.length > MAX_QUESTION) {
     return new Response("Invalid question", { status: 400 });
   }
-  const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY) : [];
+  const history = body.history === undefined ? [] : body.history;
+  if (!Array.isArray(history) || history.length > MAX_HISTORY || history.some((turn) =>
+    (turn?.role !== "user" && turn?.role !== "assistant") ||
+    typeof turn.content !== "string" || turn.content.length > 16000
+  )) {
+    return new Response("Invalid history", { status: 400 });
+  }
 
   const deps = resolveRuntime();
   const encoder = new TextEncoder();

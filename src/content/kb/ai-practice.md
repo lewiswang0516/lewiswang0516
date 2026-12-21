@@ -9,5 +9,3 @@ The way I use AI is governed by my personal CLAUDE.md. The core rules: determini
 The rules that matter most are enforced by Claude Code hooks, not by the model remembering them. Hooks block pushes to protected branches and AI attribution in commit messages, stop subagents from running checks, and give every subagent the same working rules when it starts. My CLAUDE.md, Codex AGENTS.md, subagent definitions, hooks and skills live in one private, versioned config repo that two machines link to. A cleaned public export of it, claude-config-starter on GitHub, gives students the same starting point with an installer.
 
 This portfolio's chat is itself an example of that discipline: a grounded RAG service where high-risk facts come from retrieval, not from the model, with an answerability gate that refuses to answer when evidence is missing.
-
-[[ASK ZANE: a concrete example of AI speeding you up without lowering the bar, and where you draw the line on trusting a model]].
