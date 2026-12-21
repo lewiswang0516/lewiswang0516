@@ -29,10 +29,10 @@ function Experience() {
   );
 }
 
-function Projects() {
+function Projects({ visible }: { visible: number }) {
   return (
     <div className="space-y-4">
-      {projects.map((p) => (
+      {projects.slice(0, visible).map((p) => (
         <div key={p.name}>
           <p>
             <span className="font-semibold text-sand-12">{p.name}</span>{" "}
@@ -71,7 +71,7 @@ function Resume() {
   );
 }
 
-function Contact() {
+function Contact({ visible }: { visible: number }) {
   const rows: [string, string, string][] = [
     ["email", profile.email, `mailto:${profile.email}`],
     ["phone", profile.phone, profile.phoneHref],
@@ -81,7 +81,7 @@ function Contact() {
   ];
   return (
     <div>
-      {rows.map(([key, value, href]) => (
+      {rows.slice(0, visible).map(([key, value, href]) => (
         <p key={key} className="flex gap-3">
           <span className="w-20 shrink-0 text-sand-11">{key}</span>
           {href ? (
@@ -98,10 +98,10 @@ function Contact() {
   );
 }
 
-function Work() {
+function Work({ visible }: { visible: number }) {
   return (
     <div className="space-y-3">
-      {roles.map((r, i) => (
+      {roles.slice(0, visible).map((r, i) => (
         <div key={r.company}>
           <p>
             <span className="text-amber-11">* {shortHash(r.company + r.period)}</span>{" "}
@@ -119,10 +119,10 @@ function Work() {
   );
 }
 
-function Stack() {
+function Stack({ visible }: { visible: number }) {
   return (
     <div>
-      {skillGroups.map((g) => (
+      {skillGroups.slice(0, visible).map((g) => (
         <p key={g.title} className="flex gap-3">
           <span className="w-32 shrink-0 text-sand-11">{g.title}</span>
           <span>{g.items.join(", ")}</span>
@@ -144,10 +144,10 @@ function Whoami() {
   );
 }
 
-function Education() {
+function Education({ visible }: { visible: number }) {
   return (
     <div>
-      {degrees.map((d) => (
+      {degrees.slice(0, visible).map((d) => (
         <p key={d.degree}>
           {d.degree} <span className="text-sand-11">· {d.school}</span>
         </p>
@@ -176,20 +176,20 @@ function Hire() {
   );
 }
 
-function Help() {
+function Help({ visible }: { visible: number }) {
   return (
     <div>
-      {COMMANDS.map((c) => (
+      {COMMANDS.slice(0, visible).map((c) => (
         <p key={c.name} className="flex gap-3">
           <span className="w-44 shrink-0 text-sand-12">/{c.name}</span>
           <span className="text-sand-11">{c.description}</span>
         </p>
       ))}
-      <p className="mt-2 text-sand-11">
+      {visible === COMMANDS.length && <p className="mt-2 text-sand-11">
         Anything else is sent to the grounded assistant. Keys: <span className="text-sand-12">tab</span> completes,{" "}
         <span className="text-sand-12">↑ ↓</span> recall history, <span className="text-sand-12">esc</span>{" "}
         interrupts, <span className="text-sand-12">ctrl+l</span> clears.
-      </p>
+      </p>}
     </div>
   );
 }
@@ -206,7 +206,7 @@ function Portfolio() {
   );
 }
 
-const OUTPUTS: Record<Exclude<CommandName, "clear">, () => React.ReactElement> = {
+const OUTPUTS: Record<Exclude<CommandName, "clear">, (props: { visible: number }) => React.ReactElement> = {
   "year-of-experience": Experience,
   projects: Projects,
   resume: Resume,
@@ -220,8 +220,8 @@ const OUTPUTS: Record<Exclude<CommandName, "clear">, () => React.ReactElement> =
   portfolio: Portfolio,
 };
 
-export function CommandOutput({ command }: { command: CommandName }) {
+export function CommandOutput({ command, visible }: { command: CommandName; visible: number }) {
   if (command === "clear") return null;
   const Output = OUTPUTS[command];
-  return <Output />;
+  return <Output visible={visible} />;
 }

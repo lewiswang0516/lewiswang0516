@@ -11,20 +11,20 @@ it("separates thinking, tool execution, summary and progressive output", async (
   vi.spyOn(Math, "random").mockReturnValue(0);
   const emit = vi.fn();
   const run = playCommand("projects", new AbortController().signal, emit);
-  expect(emit).toHaveBeenCalledWith("Thinking", 0);
+  expect(emit).toHaveBeenCalledWith("thinking", "Thinking", 0);
   await vi.advanceTimersByTimeAsync(599);
   expect(emit).toHaveBeenCalledTimes(1);
   await vi.advanceTimersByTimeAsync(1);
-  expect(emit).toHaveBeenLastCalledWith("Reading", 0);
+  expect(emit).toHaveBeenLastCalledWith("tool", "Reading", 0);
   await vi.advanceTimersByTimeAsync(900);
-  expect(emit).toHaveBeenLastCalledWith("Synthesizing", 0);
+  expect(emit).toHaveBeenLastCalledWith("summary", "Synthesizing", 0);
   await vi.advanceTimersByTimeAsync(400);
-  expect(emit).toHaveBeenLastCalledWith("Output", 1);
+  expect(emit).toHaveBeenLastCalledWith("output", "", 1);
   await vi.advanceTimersByTimeAsync(80);
-  expect(emit).toHaveBeenLastCalledWith("Output", 2);
+  expect(emit).toHaveBeenLastCalledWith("output", "", 2);
   await vi.runAllTimersAsync();
   await run;
-  expect(emit).toHaveBeenLastCalledWith("Output", 4);
+  expect(emit).toHaveBeenLastCalledWith("output", "", 4);
 });
 
 it.each([100, 800, 1600, 1920])("stops all pending output on Esc at %i ms", async (ms) => {

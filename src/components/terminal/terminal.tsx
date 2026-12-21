@@ -75,7 +75,7 @@ export function Terminal() {
         {entries.map((entry) => (
           <TerminalEntry key={entry.id} entry={entry} />
         ))}
-        {busy ? (
+        {busy?.verb ? (
           <div className="mt-3">
             <Spinner busy={busy} />
           </div>
