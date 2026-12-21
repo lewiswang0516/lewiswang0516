@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
 import type { ChatTurn } from "@/lib/rag/prompt";
 import { findCommand, isSlashInput, type Command, type CommandName } from "./commands";
+import { playCommand, sleep } from "./pacing";
 import { streamChat } from "./stream";
 
 export type Entry =
@@ -16,7 +17,7 @@ export type Entry =
       status: "running" | "done" | "error";
       result?: string;
     }
-  | { id: string; kind: "output"; command: CommandName }
+  | { id: string; kind: "output"; command: CommandName; visible: number }
   | { id: string; kind: "assistant"; text: string; streaming: boolean }
   | { id: string; kind: "notice"; text: string; tone: "dim" | "error" };
 
@@ -24,6 +25,7 @@ export interface BusyState {
   verb: string;
   startedAt: number;
   tokens: number;
+  command?: boolean;
 }
 
 const THINKING_VERBS = [
@@ -37,12 +39,10 @@ const THINKING_VERBS = [
   "Composing",
 ];
 
-const COMMAND_VERBS = ["Reading", "Fetching", "Unpacking", "Gathering"];
-
 const TOOL_RESULTS: Partial<Record<CommandName, string>> = {
   "year-of-experience": "Read 1 file",
   projects: "Read 4 projects",
-  resume: "Saved Lewis-Wang-Resume.pdf",
+  resume: "Found Lewis-Wang-Resume.pdf",
   contact: "Read 5 fields",
   work: "6 commits on branch career",
   stack: "Found 7 groups",
@@ -56,15 +56,6 @@ const TOOL_RESULTS: Partial<Record<CommandName, string>> = {
 const OFFLINE_ANSWER =
   "I could not reach the model just now, so I can't answer free-form questions at the moment. " +
   "The slash commands work offline: try `/projects`, `/year-of-experience`, `/work` or `/contact`.";
-
-const sleep = (ms: number, signal: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal.addEventListener("abort", () => {
-      clearTimeout(t);
-      reject(new DOMException("Aborted", "AbortError"));
-    });
-  });
 
 const estimateTokens = (text: string) => Math.ceil(text.length / 4);
 
@@ -98,10 +89,9 @@ export function useTerminal(options: { onNavigate: (href: string) => void }) {
 
   // Rotate the spinner verb while the agent works, the way a CLI agent narrates its state.
   useEffect(() => {
-    if (!busy) return;
-    const pool = busy.verb && COMMAND_VERBS.includes(busy.verb) ? COMMAND_VERBS : THINKING_VERBS;
+    if (!busy || busy.command) return;
     const t = setInterval(() => {
-      setBusy((b) => (b ? { ...b, verb: pick(pool.filter((v) => v !== b.verb)) } : b));
+      setBusy((b) => (b ? { ...b, verb: pick(THINKING_VERBS.filter((v) => v !== b.verb)) } : b));
     }, 2600);
     return () => clearInterval(t);
   }, [busy !== null]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -126,22 +116,32 @@ export function useTerminal(options: { onNavigate: (href: string) => void }) {
 
       const controller = new AbortController();
       abortRef.current = controller;
-      setBusy({ verb: pick(COMMAND_VERBS), startedAt: Date.now(), tokens: 0 });
-
+      const name = command.name;
+      const startedAt = Date.now();
       const toolId = nextId();
-      push({ id: toolId, kind: "tool", ...command.tool, status: "running" });
+      const outputId = nextId();
+      let running = false;
 
       try {
-        await sleep(450 + Math.random() * 450, controller.signal);
-        if (command.name === "resume") downloadResume();
-        patch(toolId, { status: "done", result: TOOL_RESULTS[command.name] });
-        push({ id: nextId(), kind: "output", command: command.name });
-        if (command.name === "portfolio") {
-          await sleep(600, controller.signal);
-          onNavigate("/portfolio");
-        }
-      } catch {
-        patch(toolId, { status: "error", result: "Interrupted" });
+        await playCommand(name, controller.signal, (phase, verb, visible) => {
+          setBusy({ verb, startedAt, tokens: 0, command: true });
+          if (phase === "tool") {
+            running = true;
+            push({ id: toolId, kind: "tool", ...command.tool, status: "running" });
+          } else if (phase === "summary") {
+            running = false;
+            patch(toolId, { status: "done", result: TOOL_RESULTS[name] });
+          } else if (visible === 1) {
+            if (name === "resume") downloadResume();
+            push({ id: outputId, kind: "output", command: name, visible });
+          } else if (visible > 1) {
+            patch(outputId, { visible });
+          }
+        });
+        if (name === "portfolio") onNavigate("/portfolio");
+      } catch (err) {
+        if (!controller.signal.aborted) throw err;
+        if (running) patch(toolId, { status: "error", result: "Interrupted" });
         push({ id: nextId(), kind: "notice", tone: "error", text: "Interrupted. What should I do instead?" });
       } finally {
         finish();

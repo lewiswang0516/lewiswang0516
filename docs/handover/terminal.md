@@ -30,3 +30,14 @@ Keep `main` as production and `npx wrangler versions upload` for other branches.
 After merging, check the merge commit’s Workers Builds result and run `node scripts/check-terminal.mjs https://lewiswang.com.au` against production.
 Local DeepSeek returned HTTP 401; the preview Worker secret worked.
 Do not use the existing destructive full sync for partial updates: upload changed Markdown files by key and wait for completion.
+
+## Slash command pacing
+
+`src/lib/terminal/pacing.ts` schedules local commands without model calls.
+Thinking lasts 600-900 ms, the tool runs for 900-1200 ms, and its summary stays visible for 400-700 ms before output.
+Lists add a row every 80-150 ms, with the prompt locked until completion or Escape.
+`/clear` skips the sequence and free-form chat uses its own spinner.
+Run `pnpm test src/lib/terminal/pacing.test.ts` for fake-clock coverage.
+On the preview, click `/projects` and check Thinking, Reading with Read(projects/*), Synthesizing with Read 4 projects, then four project rows.
+Interrupt `/work` during Fetching and check that no role appears after three seconds.
+Use `/clear` to reset immediately.

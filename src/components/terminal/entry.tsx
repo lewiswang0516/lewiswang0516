@@ -53,7 +53,7 @@ export function TerminalEntry({ entry }: { entry: Entry }) {
     case "output":
       return (
         <div className="mt-2 pl-5">
-          <CommandOutput command={entry.command} />
+          <CommandOutput command={entry.command} visible={entry.visible} />
         </div>
       );
     case "assistant":
