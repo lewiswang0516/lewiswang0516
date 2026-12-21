@@ -25,6 +25,8 @@ At 390 x 844, enter `/wo`, press Tab then Enter, and check Plus Also Studios app
 Ask another question, press Escape, and verify the prompt becomes available.
 
 Cloudflare build `54095e32-03e5-4871-96b7-4de2b23989c2` stopped before compilation because its selected build token was deleted or rotated.
-Select an authorized dedicated build token in Worker Settings, keep `main` as production and `npx wrangler versions upload` for other branches, then recheck PR CI.
+On 2026-12-21 the dedicated `Portfolio Build 2026-12-21` token was bound to this Worker and retry `553613d3-bade-4857-be17-68c86d538f1f` passed.
+Keep `main` as production and `npx wrangler versions upload` for other branches.
+After merging, check the merge commit’s Workers Builds result and run `node scripts/check-terminal.mjs https://lewiswang.com.au` against production.
 Local DeepSeek returned HTTP 401; the preview Worker secret worked.
 Do not use the existing destructive full sync for partial updates: upload changed Markdown files by key and wait for completion.
