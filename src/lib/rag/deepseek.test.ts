@@ -38,3 +38,12 @@ describe("streamDeepSeek", () => {
     await expect(gen.next()).rejects.toThrow();
   });
 });
+
+it("rejects truncated or empty answers", async () => {
+  for (const data of ['', 'data: [DONE]\n\n', 'data: {"choices":[{"delta":{"content":"partial"}}]}\n\n']) {
+    const gen = streamDeepSeek({ apiKey: 'k', fetchImpl: async () => new Response(data) }, []);
+    await expect((async () => {
+      for await (const chunk of gen) expect(chunk).toBe('partial');
+    })()).rejects.toThrow();
+  }
+});
